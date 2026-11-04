@@ -78,6 +78,7 @@
         fzf-vim
         vim-repeat
         vim-surround
+        vim-openscad
         vim-signify
         vim-sneak
         vim-snipmate

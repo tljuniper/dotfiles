@@ -3,6 +3,7 @@
 {
   services.grafana = {
     enable = true;
+    settings.security.secret_key = "$__file{/var/grafana-secret-key}";
     settings.server = {
       http_port = 2342;
       http_addr = "0.0.0.0";

@@ -115,7 +115,6 @@
         # brettm12345.nixfmt-vscode
         # Bash
         mkhl.shfmt
-        timonwong.shellcheck
         # Python
         ms-python.python
         # Other linters & language support

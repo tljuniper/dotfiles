@@ -22,5 +22,6 @@
       #   XDG_SCREENSHOTS_DIR = "${config.home.homeDirectory}/pictures/screenshots";
       # };
     };
+
   };
 }

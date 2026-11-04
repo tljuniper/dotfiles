@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, pkgs-old, pkgs-unstable, ... }:
 
 {
   imports = [
@@ -10,11 +10,15 @@
   home.packages = with pkgs; [
     aspell
     aspellDicts.de
-    bambu-studio
+    pkgs-old.bambu-studio
     baobab
+    blender
     chromium
+    pkgs-unstable.claude-code
     evince
     exiftool
+    # 3d viewer thumbnailer (stl)
+    f3d
     firefox
     gedit
     gnome-tweaks
@@ -44,6 +48,8 @@
     thunderbird
     timewarrior
     vlc
+    # needed by f3d
+    yad
     xclip
     # Fonts
     dejavu_fonts
