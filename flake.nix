@@ -2,15 +2,12 @@
   description = "My flaky system configuration";
 
   inputs = {
-    nixpkgs.url = "nixpkgs/nixos-26.05";
+    nixpkgs.url = "nixpkgs/nixos-26.11";
 
     # vscode with current plugins works better with unstable
     nixpkgs-unstable.url = "nixpkgs/nixos-unstable";
 
-    # Currently for bambu studio
-    nixpkgs-old.url = "nixpkgs/nixos-25.11";
-
-    home-manager.url = "github:nix-community/home-manager/release-26.05";
+    home-manager.url = "github:nix-community/home-manager/release-26.11";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
     flake-utils.url = "github:numtide/flake-utils";
@@ -61,7 +58,6 @@
     , home-manager
     , nixpkgs
     , nixpkgs-unstable
-    , nixpkgs-old
     , disko
     , ha-relay
     , flake-utils
@@ -76,11 +72,6 @@
       };
 
       pkgsUnstableForSystem = system: import nixpkgs-unstable {
-        inherit system;
-        config = { allowUnfree = true; };
-      };
-
-      pkgsOldForSystem = system: import nixpkgs-old {
         inherit system;
         config = { allowUnfree = true; };
       };
@@ -207,7 +198,6 @@
           specialArgs = {
             inherit inputs system;
             pkgs-unstable = pkgsUnstableForSystem system;
-            pkgs-old = pkgsOldForSystem system;
           };
           pkgs = pkgsForSystem system;
           modules = [

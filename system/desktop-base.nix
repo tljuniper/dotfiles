@@ -34,7 +34,6 @@
   # Exclude gnome applications
   environment = {
     gnome.excludePackages = with pkgs; [
-      gnome-photos
       gnome-tour
       gnome-music
       gnome-terminal

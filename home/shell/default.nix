@@ -21,12 +21,12 @@
       enableZshIntegration = true;
       enableBashIntegration = true;
       # Widget to change directory with fzf with ALT-C keybinding
-      changeDirWidgetOptions = [
+      changeDirWidget.options = [
         "--preview 'tree -C {} | head -100'"
       ];
       # Widget to select a file (and copy the path to the command line) with
       # CTRL-T
-      fileWidgetOptions = [
+      fileWidget.options = [
       ];
       defaultOptions = [
         "--style full"

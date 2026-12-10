@@ -28,7 +28,7 @@
     openssh.enable = true;
 
     # Store journald config in RAM to help preserve the sd card
-    journald.storage = "volatile";
+    journald.settings.Journal.Storage = "volatile";
   };
 
   users.users."juniper".openssh.authorizedKeys.keys = [

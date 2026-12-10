@@ -80,6 +80,7 @@
   environment.systemPackages = with pkgs; [
     awscli2
     awsume
+    claude-code
     dig
     ssm-session-manager-plugin
     wireguard-tools

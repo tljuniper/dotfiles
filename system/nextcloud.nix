@@ -22,8 +22,6 @@ in
         dbname = "nextcloud";
         dbpassFile = "/var/nextcloud-db-pass";
 
-        adminuser = "admin";
-        adminpassFile = "/var/nextcloud-admin-pass";
       };
 
       settings = {

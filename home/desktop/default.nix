@@ -1,4 +1,4 @@
-{ pkgs, pkgs-old, pkgs-unstable, ... }:
+{ pkgs, pkgs-unstable, ... }:
 
 {
   imports = [
@@ -10,7 +10,6 @@
   home.packages = with pkgs; [
     aspell
     aspellDicts.de
-    pkgs-old.bambu-studio
     baobab
     blender
     chromium
