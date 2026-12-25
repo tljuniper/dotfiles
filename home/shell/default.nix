@@ -28,6 +28,8 @@
       # CTRL-T
       fileWidget.options = [
       ];
+      # Ctrl-R history search is handled by atuin
+      historyWidget.command = "";
       defaultOptions = [
         "--style full"
         "--walker-skip .git,.direnv,result"

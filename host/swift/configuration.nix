@@ -53,10 +53,19 @@
     persistent = true;
     flake = "${config.users.users.juniper.home}/dotfiles";
     flags = [
-      "update"
+      "--update-input"
       "nixpkgs"
     ];
   };
+
+  # Wait for 5 minutes after startup to launch upgrade service
+  systemd.services.nixos-upgrade.serviceConfig.ExecStartPre =
+    pkgs.writeShellScript "nixos-upgrade-wait-after-boot" ''
+      uptime=$(cut -d. -f1 /proc/uptime)
+      if [ "$uptime" -lt 300 ]; then
+        sleep $((300 - uptime))
+      fi
+    '';
 
   # This value determines the NixOS release from which the default
   # settings for stateful data, like file locations and database versions

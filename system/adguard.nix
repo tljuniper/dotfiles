@@ -15,7 +15,7 @@ _:
     openFirewall = true;
     # Debugging
     # extraArgs = [ "--verbose" ];
-    port = 3000;
+    settings.http.address = "0.0.0.0:3000";
   };
 
   networking.firewall.allowedUDPPorts = [ 53 ];

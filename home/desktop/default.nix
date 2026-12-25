@@ -41,6 +41,15 @@
     nextcloud-client
     ocrmypdf
     openscad
+    # Force light theme for orca-slicer
+    (symlinkJoin {
+      name = "orca-slicer";
+      paths = [ orca-slicer ];
+      nativeBuildInputs = [ makeWrapper ];
+      postBuild = ''
+        wrapProgram $out/bin/orca-slicer --set GTK_THEME Adwaita:light
+      '';
+    })
     poppler-utils
     python3
     signal-desktop

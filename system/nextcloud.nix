@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, config, ... }:
 let
   hostName = "rust.fable-clownfish.ts.net";
   certFile = "/var/lib/ssl/private/rust.fable-clownfish.ts.net.crt";
@@ -9,7 +9,7 @@ in
     # Actual Nextcloud Config
     nextcloud = {
       enable = true;
-      package = pkgs.nextcloud33;
+      package = pkgs.nextcloud34;
       inherit hostName;
       https = true;
       maxUploadSize = "514M";
@@ -42,6 +42,7 @@ in
     # Enable PostgreSQL
     postgresql = {
       enable = true;
+      package = pkgs.postgresql_17;
 
       # Ensure the database, user, and permissions always exist
       ensureDatabases = [ "nextcloud" ];
@@ -116,7 +117,7 @@ in
             "''${BACKUP_PATH}"
 
           # Backup database
-          ${pkgs.sudo}/bin/sudo -u postgres ${pkgs.postgresql}/bin/pg_dump nextcloud -f /tmp/nextcloud-db.bak
+          ${pkgs.sudo}/bin/sudo -u postgres ${config.services.postgresql.package}/bin/pg_dump nextcloud -f /tmp/nextcloud-db.bak
           mv /tmp/nextcloud-db.bak ''${BACKUP_PATH}/
 
           rm -rf "''${LATEST_LINK}"
