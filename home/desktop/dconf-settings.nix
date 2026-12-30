@@ -535,7 +535,7 @@ with lib.hm.gvariant;
       outer-gaps = mkUint32 3;
       overridden-settings = "{\"org.gnome.mutter.keybindings\":{\"toggle-tiled-right\":\"['<Super>Right']\",\"toggle-tiled-left\":\"['<Super>Left']\"},\"org.gnome.desktop.wm.keybindings\":{\"maximize\":\"['<Super>Up']\",\"unmaximize\":\"['<Super>Down', '<Alt>F5']\"},\"org.gnome.mutter\":{\"edge-tiling\":\"true\"}}";
       quarter-tiling-threshold = mkUint32 25;
-      selected-layouts = [ [ "Layout 4" ] [ "Layout 4" ] ];
+      selected-layouts = [ [ "19498345" ] [ "19498345" ] ];
       top-edge-maximize = true;
       window-border-color = "rgb(192,97,203)";
     };
