@@ -15,7 +15,8 @@ _:
     openFirewall = true;
     # Debugging
     # extraArgs = [ "--verbose" ];
-    settings.http.address = "0.0.0.0:3000";
+    # Not the default port 3000, that one is needed by Bambuddy's virtual printer
+    settings.http.address = "0.0.0.0:3300";
   };
 
   networking.firewall.allowedUDPPorts = [ 53 ];

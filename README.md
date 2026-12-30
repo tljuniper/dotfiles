@@ -124,6 +124,9 @@ the box.
   - Maybe: reinstall "External Storage" App via GUI and enable link to local scanner folder
 - Adguard home:
   - Set up login (instructions in `adguard.nix`)
+- Bambuddy:
+  - Restore the backup to `/var/lib/bambuddy` (owned by `bambuddy`), or set up
+  from scratch (instructions in `bambuddy.nix`)
 - Grafana:
   - For a new install admin password is `admin`.
 - ha-relay: Set up access token (copy file)

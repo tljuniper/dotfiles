@@ -128,6 +128,7 @@
             "${nixpkgs}/nixos/modules/installer/sd-card/sd-image-aarch64.nix"
             ./host/rust/configuration.nix
             ./system/adguard.nix
+            ./system/bambuddy.nix
             ./system/general.nix
             ./system/home-assistant.nix
             ./system/nextcloud.nix
