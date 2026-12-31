@@ -29,6 +29,9 @@
   # This makes the build be a .img instead of a .img.zst
   sdImage.compressImage = false;
 
+  # The SD image profile enables ZFS by default, but no disk here uses it
+  boot.supportedFilesystems.zfs = false;
+
   # Try to boot, even if some file systems are missing
   systemd.enableEmergencyMode = false;
 

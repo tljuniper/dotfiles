@@ -41,6 +41,9 @@
   # This makes the build be a .img instead of a .img.zst
   sdImage.compressImage = false;
 
+  # The SD image profile enables ZFS by default, but no disk here uses it
+  boot.supportedFilesystems.zfs = false;
+
   # This Pi is slow and starting up home manager might take longer
   systemd.services.home-manager-juniper.serviceConfig.TimeoutStartSec = lib.mkForce 120;
 

@@ -7,7 +7,7 @@ in
   virtualisation.oci-containers.containers.home-assistant = {
     volumes = [ "${home-assistant-dir}:/config" ];
     environment.TZ = "Europe/Berlin";
-    image = "ghcr.io/home-assistant/home-assistant:2026.10"; # Months formatted with one digit if possible, e.g. "2024.3"
+    image = "ghcr.io/home-assistant/home-assistant:2026.12"; # Months formatted with one digit if possible, e.g. "2024.3"
     extraOptions = [
       "--network=host"
     ];
@@ -68,6 +68,8 @@ in
 
   systemd.services.home-assistant-backup = {
     description = "Backup service for HA";
+    # Fail instead of writing to the main disk if the backup drive is missing
+    unitConfig.RequiresMountsFor = "/backup";
     after = [ "network.target" ];
     script = ''
       #!/usr/bin/env bash

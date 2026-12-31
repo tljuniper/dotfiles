@@ -9,7 +9,7 @@ in
     # Actual Nextcloud Config
     nextcloud = {
       enable = true;
-      package = pkgs.nextcloud34;
+      package = pkgs.nextcloud35;
       inherit hostName;
       https = true;
       maxUploadSize = "514M";
@@ -96,6 +96,8 @@ in
 
       nextcloud-backup = {
         description = "Backup service for nextcloud data";
+        # Fail instead of writing to the main disk if the backup drive is missing
+        unitConfig.RequiresMountsFor = "/backup";
         after = [ "network.target" ];
         script = ''
           #!/usr/bin/env bash
